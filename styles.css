@@ -572,8 +572,8 @@ p {
 }
 
 .flip-card {
-  width: min(340px, 100%);
-  aspect-ratio: 4 / 5;
+  width: min(352px, 100%);
+  aspect-ratio: 4 / 5.25;
   perspective: 1200px;
   cursor: pointer;
   outline: none;
@@ -601,13 +601,14 @@ p {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 22px;
-  padding: 1.5rem;
+  padding: 1.4rem 1.45rem;
   background: transparent;
   border: 1px solid rgba(0, 191, 255, 0.35);
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 0.75rem;
   overflow: hidden;
 }
 
@@ -691,17 +692,17 @@ p {
 
 .avatar-ring {
   position: relative;
-  width: 128px;
-  height: 128px;
-  margin-inline: auto;
+  width: 160px;
+  height: 160px;
+  margin: 0.4rem auto;
   border-radius: 50%;
   padding: 5px;
   background: transparent;
   display: grid;
   place-items: center;
   box-shadow:
-    0 0 28px rgba(0, 191, 255, 0.3),
-    0 0 52px rgba(138, 43, 226, 0.22);
+    0 0 30px rgba(0, 191, 255, 0.34),
+    0 0 56px rgba(138, 43, 226, 0.24);
 }
 
 /* Smoothly rotating glowing conic ring */
@@ -1732,8 +1733,8 @@ p {
   }
 
   .avatar-ring {
-    width: 108px;
-    height: 108px;
+    width: 138px;
+    height: 138px;
   }
 }
 
