@@ -3,11 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="theme-color-meta" content="#050510" />
   <title>Amit.dev — Amit Mishra | Aspiring AI Engineer</title>
   <meta
     name="description"
     content="Portfolio of Amit Mishra, an aspiring AI Engineer building with Python, Generative AI, RAG, machine learning, and FastAPI."
   />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/profile.jpg" />
+  <link rel="canonical" href="https://rky677081-stack.github.io/amit-portfolio/" />
+
+  <!-- Open Graph / WhatsApp / LinkedIn preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Amit.dev" />
+  <meta property="og:title" content="Amit Mishra — Aspiring AI Engineer | Portfolio" />
+  <meta
+    property="og:description"
+    content="Building with Python, Generative AI, RAG, PyTorch, FastAPI, and ML — creator of CricVerse AI and IPL Win Probability Predictor."
+  />
+  <meta property="og:url" content="https://rky677081-stack.github.io/amit-portfolio/" />
+  <meta property="og:image" content="https://rky677081-stack.github.io/amit-portfolio/assets/profile.jpg" />
+  <meta property="og:image:alt" content="Amit Mishra — Aspiring AI Engineer" />
+
+  <!-- Twitter / X preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Amit Mishra — Aspiring AI Engineer | Portfolio" />
+  <meta
+    name="twitter:description"
+    content="Building with Python, Generative AI, RAG, PyTorch, FastAPI, and ML — creator of CricVerse AI and IPL Win Probability Predictor."
+  />
+  <meta name="twitter:image" content="https://rky677081-stack.github.io/amit-portfolio/assets/profile.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -90,12 +115,14 @@
       </button>
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <span class="nav-slide-pill" id="nav-slide-pill" aria-hidden="true"></span>
         <a href="#about" class="nav-link"><span class="nav-index">01.</span>About</a>
         <a href="#experience" class="nav-link"><span class="nav-index">02.</span>Experience</a>
         <a href="#projects" class="nav-link"><span class="nav-index">03.</span>Projects</a>
         <a href="#skills" class="nav-link"><span class="nav-index">04.</span>Skills</a>
         <a href="#certifications" class="nav-link"><span class="nav-index">05.</span>Certifications</a>
-        <a href="#contact" class="nav-link nav-cta">Contact</a>
+        <a href="#contact" class="nav-link"><span class="nav-index">06.</span>Contact</a>
+        <a href="#message" class="nav-link nav-cta">Send message</a>
         <button
           type="button"
           class="theme-btn mono"
@@ -117,7 +144,9 @@
         <div class="hero-content reveal">
           <p class="hero-kicker mono">Hi, my name is</p>
           <h1 class="hero-title">Amit Mishra<span class="accent">.</span></h1>
-          <p class="hero-subtitle">I’m an aspiring AI Engineer.</p>
+          <p class="hero-subtitle">
+            <span id="typed-subtitle">I’m an aspiring AI Engineer.</span><span class="typing-cursor" aria-hidden="true"></span>
+          </p>
           <p class="hero-lead">
             I build with Python, Generative AI and RAG, from cricket prediction models to
             chatbots that explain the match.
@@ -293,16 +322,19 @@
         </div>
 
         <div class="projects-grid">
-          <!-- Featured Project: CricVerse AI -->
-          <article class="project-card project-card--featured glass-card reveal">
+          <!-- Featured Project: CricVerse AI (opens Case-Study modal) -->
+          <article
+            class="project-card project-card--featured project-card--clickable glass-card reveal"
+            id="cricverse-card"
+            data-project="cricverse"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-controls="case-study-modal"
+          >
             <div class="project-top">
               <span class="project-badge mono">Featured Project</span>
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-                  <path d="m12 22 0-10m0 0 9-5m-9 5L3 7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-                </svg>
-              </span>
+              <span class="case-study-hint mono">View case study →</span>
             </div>
             <h3 class="project-title">CricVerse AI</h3>
             <p class="project-desc">
@@ -322,10 +354,17 @@
           </article>
 
           <!-- IPL Win Probability Predictor -->
-          <article class="project-card glass-card reveal reveal-delay-1">
+          <article
+            class="project-card project-card--clickable glass-card reveal reveal-delay-1"
+            data-project="ipl"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-controls="case-study-modal"
+          >
             <div class="project-top">
               <span class="project-badge mono">Machine Learning</span>
-              <span class="project-metric mono">99.53% acc</span>
+              <span class="case-study-hint mono">99.53% · Case study →</span>
             </div>
             <h3 class="project-title">IPL Win Probability Predictor</h3>
             <p class="project-desc">
@@ -340,15 +379,17 @@
           </article>
 
           <!-- VoteSphere -->
-          <article class="project-card glass-card reveal">
+          <article
+            class="project-card project-card--clickable glass-card reveal"
+            data-project="votesphere"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-controls="case-study-modal"
+          >
             <div class="project-top">
               <span class="project-badge mono">Mobile App</span>
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.6" />
-                  <path d="M10 18h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                </svg>
-              </span>
+              <span class="case-study-hint mono">Case study →</span>
             </div>
             <h3 class="project-title">VoteSphere</h3>
             <p class="project-desc">
@@ -363,15 +404,17 @@
           </article>
 
           <!-- Student Result Management -->
-          <article class="project-card glass-card reveal reveal-delay-1">
+          <article
+            class="project-card project-card--clickable glass-card reveal reveal-delay-1"
+            data-project="student-result"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-controls="case-study-modal"
+          >
             <div class="project-top">
               <span class="project-badge mono">Core System</span>
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <ellipse cx="12" cy="5.5" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.6" />
-                  <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5m-15 6.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12" stroke="currentColor" stroke-width="1.6" />
-                </svg>
-              </span>
+              <span class="case-study-hint mono">Case study →</span>
             </div>
             <h3 class="project-title">Student Result Management</h3>
             <p class="project-desc">
@@ -530,9 +573,13 @@
     <!-- 06. Contact -->
     <section id="contact" class="section contact-section">
       <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-num">06.</span>Contact</h2>
+          <span class="heading-line" aria-hidden="true"></span>
+        </div>
+
         <div class="contact-card glass-card reveal">
-          <p class="contact-num mono">06. Contact</p>
-          <h2 class="contact-title">Let’s build something intelligent.</h2>
+          <h3 class="contact-title">Let’s build something intelligent.</h3>
           <p class="contact-desc">
             Open to AI and machine learning opportunities. Write to me or find my work online.
           </p>
@@ -603,6 +650,59 @@
         </div>
       </div>
     </section>
+
+    <!-- 07. Send Message -->
+    <section id="message" class="section message-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-num">07.</span>Send a message</h2>
+          <span class="heading-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="message-card glass-card reveal slide-right">
+          <p class="message-lead">
+            Have an AI/ML role, internship, or project idea? Drop a message below and I’ll get back to you.
+          </p>
+
+          <form
+            class="contact-form"
+            id="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            novalidate
+          >
+            <!-- Get a free access key at https://web3forms.com/ and paste it below -->
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject" value="New message from Amit.dev portfolio" />
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+
+            <div class="form-row">
+              <label class="form-field">
+                <span class="mono">Name</span>
+                <input type="text" name="name" placeholder="Your name" required />
+              </label>
+              <label class="form-field">
+                <span class="mono">Email</span>
+                <input type="email" name="email" placeholder="you@company.com" required />
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span class="mono">Message</span>
+              <textarea name="message" rows="5" placeholder="Tell me about the role or project..." required></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary contact-submit" id="contact-submit-btn">
+              Send message
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M17.5 2.5 9.167 10.833M17.5 2.5l-5.833 15-2.5-6.667L2.5 8.333l15-5.833Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <p class="form-status mono" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -612,7 +712,217 @@
     </div>
   </footer>
 
+  <!-- Case-Study Modal: CricVerse AI -->
+  <div
+    class="modal-backdrop"
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="case-study-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="project-badge mono">Case Study · Flagship Project</span>
+          <h2 class="modal-title" id="case-study-title">CricVerse AI</h2>
+          <p class="modal-sub">End-to-end Cricket Prediction &amp; RAG Intelligence Platform</p>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="modal-close-btn"
+          aria-label="Close case study"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label mono">// architecture pipeline</p>
+        <div class="pipeline-flow" aria-label="Architecture pipeline">
+          <div class="pipeline-step">
+            <span class="step-idx mono">01</span>
+            <strong>Cricsheet Data</strong>
+            <span>Ball-by-ball 2005–2026</span>
+          </div>
+          <span class="pipeline-arrow mono" aria-hidden="true">→</span>
+          <div class="pipeline-step">
+            <span class="step-idx mono">02</span>
+            <strong>CatBoost Models</strong>
+            <span>Win classifier &amp; score regressor</span>
+          </div>
+          <span class="pipeline-arrow mono" aria-hidden="true">→</span>
+          <div class="pipeline-step">
+            <span class="step-idx mono">03</span>
+            <strong>FastAPI</strong>
+            <span>Inference &amp; RAG API layer</span>
+          </div>
+          <span class="pipeline-arrow mono" aria-hidden="true">→</span>
+          <div class="pipeline-step">
+            <span class="step-idx mono">04</span>
+            <strong>Qwen3-1.7B RAG</strong>
+            <span>Grounded chat &amp; match summaries</span>
+          </div>
+          <span class="pipeline-arrow mono" aria-hidden="true">→</span>
+          <div class="pipeline-step">
+            <span class="step-idx mono">05</span>
+            <strong>React</strong>
+            <span>Interactive web dashboard</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label mono">// key metrics</p>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-val mono">3 Formats</span>
+            <span class="metric-lbl">T20I, ODI &amp; Test</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val mono">2 Models</span>
+            <span class="metric-lbl">Win % &amp; Final Score</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val mono">4 Modules</span>
+            <span class="metric-lbl">Stats, ML, RAG &amp; Summary</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val mono">21 Years</span>
+            <span class="metric-lbl">Cricsheet (2005–2026)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label mono">// module snapshots</p>
+        <div class="preview-grid">
+          <div class="preview-card">
+            <div class="preview-head mono">
+              <span class="preview-dot"></span>
+              RAG Match Chatbot
+            </div>
+            <p class="preview-copy">
+              Queries Qwen3-1.7B with retrieved team records and batter vs bowler stats across the
+              last 10 matches for grounded answers.
+            </p>
+          </div>
+          <div class="preview-card">
+            <div class="preview-head mono">
+              <span class="preview-dot"></span>
+              Win &amp; Score Predictor
+            </div>
+            <p class="preview-copy">
+              Uses live match-state features — run rate, wickets in hand, and overs left — to
+              predict outcomes via CatBoost.
+            </p>
+          </div>
+          <div class="preview-card">
+            <div class="preview-head mono">
+              <span class="preview-dot"></span>
+              AI Match Summaries
+            </div>
+            <p class="preview-copy">
+              Generates concise narrative recaps and momentum highlights, persisted via Supabase.
+              Live cricket API integration in progress.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <ul class="tech-list mono" aria-label="Technologies used">
+          <li>Python</li>
+          <li>Qwen3-1.7B</li>
+          <li>RAG</li>
+          <li>CatBoost</li>
+          <li>FastAPI</li>
+          <li>React</li>
+          <li>Supabase</li>
+        </ul>
+        <a
+          href="https://github.com/Amit133008"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost modal-gh-btn"
+        >
+          View GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating "Ask Amit AI" Interactive FAQ Widget -->
+  <div class="ai-widget" id="ai-widget">
+    <div
+      class="ai-chat-panel"
+      id="ai-chat-panel"
+      role="dialog"
+      aria-label="Ask Amit AI FAQ assistant"
+      hidden
+    >
+      <div class="ai-chat-header">
+        <div class="ai-chat-identity">
+          <span class="ai-status-dot" aria-hidden="true"></span>
+          <div>
+            <p class="ai-chat-title">Ask Amit AI</p>
+            <p class="ai-chat-sub mono">Instant portfolio FAQ</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="ai-close-btn"
+          id="ai-close-btn"
+          aria-label="Close chat"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="ai-chat-messages" id="ai-chat-messages" aria-live="polite">
+        <div class="ai-msg ai-msg--bot">
+          Hi! I’m Amit’s portfolio assistant. Tap a quick prompt below or type a question about his projects, skills, or experience.
+        </div>
+      </div>
+
+      <div class="ai-quick-prompts" id="ai-quick-prompts">
+        <button type="button" class="ai-chip mono" data-prompt="What is CricVerse AI?">What is CricVerse AI?</button>
+        <button type="button" class="ai-chip mono" data-prompt="What's your tech stack?">What's your tech stack?</button>
+        <button type="button" class="ai-chip mono" data-prompt="How to contact you?">How to contact you?</button>
+        <button type="button" class="ai-chip mono" data-prompt="Any awards or internships?">Awards &amp; internship?</button>
+      </div>
+
+      <form class="ai-chat-form" id="ai-chat-form">
+        <input
+          type="text"
+          id="ai-chat-input"
+          placeholder="Ask anything about Amit…"
+          autocomplete="off"
+          aria-label="Ask a question about Amit"
+        />
+        <button type="submit" class="ai-send-btn" aria-label="Send question">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M17.5 2.5 9.167 10.833M17.5 2.5l-5.833 15-2.5-6.667L2.5 8.333l15-5.833Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button
+      type="button"
+      class="ai-chat-fab"
+      id="ai-chat-fab"
+      aria-expanded="false"
+      aria-controls="ai-chat-panel"
+    >
+      <span class="ai-status-dot" aria-hidden="true"></span>
+      <span class="mono">Ask Amit AI</span>
+    </button>
+  </div>
+
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
   <script src="script.js"></script>
   <script src="dna-bg.js" defer></script>
