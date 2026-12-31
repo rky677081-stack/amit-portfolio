@@ -106,7 +106,7 @@
       return;
     }
 
-    const maxDpr = isMobile ? 1.25 : 1.75;
+    const maxDpr = isMobile ? 1.0 : 1.75;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -163,11 +163,11 @@
     dnaAnchor.add(dnaSpinGroup);
 
     // Helix geometry parameters
-    const height = isMobile ? 19 : 23;
-    const radius = isMobile ? 2.15 : 2.65;
+    const height = isMobile ? 18 : 23;
+    const radius = isMobile ? 2.0 : 2.65;
     const turns = 3.2;
-    const totalRungs = isMobile ? 38 : 54;
-    const strandSamples = isMobile ? 220 : 340;
+    const totalRungs = isMobile ? 30 : 54;
+    const strandSamples = isMobile ? 140 : 340;
 
     // Helper: point on strand 0 or 1 at normalized t in [0, 1]
     function strandPoint(t, strandIndex, target = new THREE.Vector3()) {
@@ -212,7 +212,7 @@
     }
 
     // 2. Dense glowing particle cloud wrapped closely around the two strands
-    const helixParticleCount = isMobile ? 700 : 1450;
+    const helixParticleCount = isMobile ? 420 : 1450;
     const hPositions = new Float32Array(helixParticleCount * 3);
     const hColors = new Float32Array(helixParticleCount * 3);
     const tmp = new THREE.Vector3();
@@ -396,7 +396,7 @@
     dnaSpinGroup.add(new THREE.Points(trailGeo, trailMat));
 
     // 5. Floating depth-of-field ambient molecular particles
-    const ambientCount = isMobile ? 160 : 340;
+    const ambientCount = isMobile ? 95 : 340;
     const ambPositions = new Float32Array(ambientCount * 3);
     const ambColors = new Float32Array(ambientCount * 3);
     const ambMeta = [];
@@ -666,7 +666,7 @@
       '∇L',
     ];
     const wordPalette = ['#00FFFF', '#00BFFF', '#B56BFF', '#8A2BE2', '#7CE8FF'];
-    const wordCount = isMobile ? 10 : 18;
+    const wordCount = isMobile ? 7 : 18;
     const codeWords = [];
 
     for (let i = 0; i < wordCount; i++) {
@@ -774,12 +774,17 @@
       trailColAttr.needsUpdate = true;
     }
 
-    // Resize handling
+    // Resize handling (ignore tiny mobile address-bar height jumps to stay silky smooth)
+    let lastWidth = window.innerWidth;
+    let lastHeight = window.innerHeight;
     const onResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      if (w === lastWidth && Math.abs(h - lastHeight) < 120) return;
+      lastWidth = w;
+      lastHeight = h;
       camera.aspect = w / h;
-      camera.position.z = w < 768 ? 21 : 17.5;
+      camera.position.z = w < 768 ? 22 : 17.5;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       dnaAnchor.position.x = getAnchorOffsetX();

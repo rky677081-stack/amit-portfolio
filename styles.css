@@ -31,6 +31,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -39,8 +41,16 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+.flip-card {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 a {
@@ -1209,7 +1219,20 @@ p {
 
   .hero {
     min-height: auto;
-    padding-top: 3.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-lead {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
   }
 
   .skills-grid {
@@ -1218,20 +1241,30 @@ p {
 }
 
 @media (max-width: 760px) {
+  .container {
+    width: min(var(--max-width), calc(100% - 1.5rem));
+  }
+
+  .nav-wrap {
+    min-height: 64px;
+  }
+
   .nav-toggle {
     display: flex;
   }
 
   .primary-nav {
     position: absolute;
-    top: 72px;
+    top: 64px;
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.2rem;
-    padding: 1rem 1.5rem 1.4rem;
-    background: rgba(8, 12, 20, 0.97);
+    gap: 0.25rem;
+    padding: 1rem 1.25rem 1.35rem;
+    background: rgba(5, 5, 16, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
     transform: translateY(-10px);
     opacity: 0;
@@ -1247,13 +1280,62 @@ p {
 
   .nav-link {
     width: 100%;
-    padding: 0.65rem 0;
+    padding: 0.72rem 0;
+    font-size: 0.98rem;
   }
 
   .nav-cta {
     width: auto;
     margin-top: 0.5rem;
-    padding: 0.5rem 1.1rem;
+    padding: 0.55rem 1.2rem;
+  }
+
+  /* Keep GPU blur lighter on phones for smooth 60 FPS scrolling */
+  .bg-glow {
+    filter: blur(80px);
+    opacity: 0.28;
+  }
+
+  .bg-glow--one {
+    width: 320px;
+    height: 320px;
+  }
+
+  .bg-glow--two {
+    width: 280px;
+    height: 280px;
+  }
+
+  /* Crisp readability over transparent 3D DNA on smaller screens */
+  h1,
+  h2,
+  h3,
+  .hero-lead,
+  .card-name,
+  .project-desc,
+  .about-copy > p {
+    text-shadow: 0 2px 14px rgba(5, 5, 16, 0.85);
+  }
+
+  .hero-title {
+    font-size: clamp(2.3rem, 11vw, 3.1rem);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1.2rem, 5.5vw, 1.55rem);
+  }
+
+  .hero-lead {
+    font-size: 0.98rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .flip-card {
+    width: min(305px, 100%);
+  }
+
+  .flip-card-face {
+    padding: 1.2rem;
   }
 
   .projects-grid,
@@ -1266,8 +1348,71 @@ p {
     grid-column: auto;
   }
 
+  .about-copy,
+  .about-focus,
+  .project-card,
+  .cert-card,
+  .achievements-card,
+  .timeline-item,
+  .skill-card {
+    padding: 1.35rem;
+  }
+
+  .timeline {
+    padding-left: 1.25rem;
+  }
+
+  .timeline-dot {
+    left: -1.69rem;
+    top: 1.6rem;
+  }
+
   .section {
-    padding-block: 4rem;
+    padding-block: 3.25rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-card {
+    padding: 1.75rem 1.2rem;
+  }
+
+  .contact-actions .btn {
+    width: 100%;
+    max-width: 320px;
+    font-size: 0.88rem;
+    padding: 0.78rem 1rem;
+    word-break: break-word;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .about-highlights {
+    gap: 0.85rem;
+  }
+
+  .avatar-ring {
+    width: 108px;
+    height: 108px;
   }
 }
 
