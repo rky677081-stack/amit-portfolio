@@ -153,4 +153,47 @@
       }
     });
   }
+
+  // Color theme switcher (cycles through Cyan, Light Orange, Purple, Emerald)
+  const themeBtn = document.getElementById('theme-cycle-btn');
+  const themeLabel = document.getElementById('theme-label');
+  const themes = [
+    { id: 'cyan', label: 'Cyan theme' },
+    { id: 'orange', label: 'Orange theme' },
+    { id: 'purple', label: 'Purple theme' },
+    { id: 'emerald', label: 'Emerald theme' },
+  ];
+
+  const applyTheme = (id, announce = false) => {
+    const match = themes.find((t) => t.id === id) || themes[0];
+    if (match.id === 'cyan') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', match.id);
+    }
+    if (themeLabel) themeLabel.textContent = match.label;
+    try {
+      localStorage.setItem('amit-portfolio-theme', match.id);
+    } catch {
+      /* ignore storage errors */
+    }
+    if (announce) showToast(`Switched to ${match.label}`);
+  };
+
+  let savedTheme = 'cyan';
+  try {
+    savedTheme = localStorage.getItem('amit-portfolio-theme') || 'cyan';
+  } catch {
+    /* ignore storage errors */
+  }
+  applyTheme(savedTheme, false);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'cyan';
+      const idx = themes.findIndex((t) => t.id === current);
+      const next = themes[(idx + 1) % themes.length];
+      applyTheme(next.id, true);
+    });
+  }
 })();

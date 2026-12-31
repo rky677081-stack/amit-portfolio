@@ -89,6 +89,128 @@ p {
   color: var(--text-muted);
 }
 
+/* Color Themes (Cyan default, Light Orange, Purple, Emerald) */
+:root[data-theme='orange'] {
+  --accent: #ffb366;
+  --accent-blue: #ff9248;
+  --accent-purple: #ffcf86;
+  --accent-soft: rgba(255, 179, 102, 0.14);
+  --border: rgba(255, 179, 102, 0.26);
+  --border-hover: rgba(255, 195, 125, 0.65);
+}
+
+:root[data-theme='purple'] {
+  --accent: #c084fc;
+  --accent-blue: #a855f7;
+  --accent-purple: #e879f9;
+  --accent-soft: rgba(192, 132, 252, 0.14);
+  --border: rgba(192, 132, 252, 0.26);
+  --border-hover: rgba(216, 180, 254, 0.65);
+}
+
+:root[data-theme='emerald'] {
+  --accent: #34d399;
+  --accent-blue: #10b981;
+  --accent-purple: #2dd4bf;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --border: rgba(52, 211, 153, 0.24);
+  --border-hover: rgba(110, 231, 183, 0.62);
+}
+
+/* Color Theme Switcher Button */
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-hover);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, color 0.22s ease;
+}
+
+.theme-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+
+.theme-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  flex-shrink: 0;
+}
+
+/* Smoothly theme glowing backdrop, progress bar, avatar ring & DNA canvas */
+:root[data-theme='orange'] .dna-bg {
+  background:
+    radial-gradient(ellipse 58% 68% at 50% 48%, rgba(255, 146, 72, 0.14), transparent 65%),
+    radial-gradient(ellipse 50% 58% at 50% 62%, rgba(255, 207, 134, 0.12), transparent 68%),
+    #08060c;
+}
+
+:root[data-theme='orange'] .bg-glow--one {
+  background: radial-gradient(circle, rgba(255, 179, 102, 0.34), rgba(255, 146, 72, 0.12) 45%, transparent 72%);
+}
+
+:root[data-theme='orange'] .bg-glow--two {
+  background: radial-gradient(circle, rgba(255, 120, 60, 0.26), transparent 70%);
+}
+
+:root[data-theme='purple'] .dna-bg {
+  background:
+    radial-gradient(ellipse 58% 68% at 50% 48%, rgba(168, 85, 247, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 58% at 50% 62%, rgba(232, 121, 249, 0.14), transparent 68%),
+    #070412;
+}
+
+:root[data-theme='purple'] .bg-glow--one {
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.36), rgba(168, 85, 247, 0.14) 45%, transparent 72%);
+}
+
+:root[data-theme='purple'] .bg-glow--two {
+  background: radial-gradient(circle, rgba(232, 121, 249, 0.28), transparent 70%);
+}
+
+:root[data-theme='emerald'] .dna-bg {
+  background:
+    radial-gradient(ellipse 58% 68% at 50% 48%, rgba(16, 185, 129, 0.14), transparent 65%),
+    radial-gradient(ellipse 50% 58% at 50% 62%, rgba(45, 212, 191, 0.12), transparent 68%),
+    #040b0d;
+}
+
+:root[data-theme='emerald'] .bg-glow--one {
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.34), rgba(45, 212, 191, 0.12) 45%, transparent 72%);
+}
+
+:root[data-theme='emerald'] .bg-glow--two {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.26), transparent 70%);
+}
+
+/* Synced theme hue on WebGL DNA canvas */
+:root[data-theme='orange'] .dna-canvas {
+  filter: hue-rotate(155deg) saturate(1.15);
+}
+
+:root[data-theme='purple'] .dna-canvas {
+  filter: hue-rotate(62deg) saturate(1.15);
+}
+
+:root[data-theme='emerald'] .dna-canvas {
+  filter: hue-rotate(-36deg) saturate(1.08);
+}
+
+.dna-canvas {
+  transition: opacity 1.1s ease, filter 0.6s ease;
+}
+
 /* Futuristic 3D DNA Background & Ambient Layers */
 .dna-bg {
   position: fixed;
@@ -590,12 +712,11 @@ p {
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    #00ffff,
-    #00bfff,
-    #8a2be2,
-    rgba(138, 43, 226, 0.15),
-    #00e5ff,
-    #00ffff
+    var(--accent),
+    var(--accent-blue),
+    var(--accent-purple),
+    rgba(255, 255, 255, 0.12),
+    var(--accent)
   );
   animation: avatarSpin 3.6s linear infinite;
   z-index: 0;
@@ -607,9 +728,9 @@ p {
   position: absolute;
   inset: -9px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(0, 229, 255, 0.55);
-  border-top-color: #8a2be2;
-  border-bottom-color: rgba(138, 43, 226, 0.35);
+  border: 1.5px dashed var(--border-hover);
+  border-top-color: var(--accent-purple);
+  border-bottom-color: var(--accent-soft);
   animation: avatarSpinReverse 10s linear infinite;
   pointer-events: none;
   z-index: 0;
@@ -1354,8 +1475,8 @@ p {
   height: 3px;
   width: 0%;
   z-index: 250;
-  background: linear-gradient(90deg, #00ffff, #00bfff, #8a2be2);
-  box-shadow: 0 0 12px rgba(0, 191, 255, 0.75);
+  background: linear-gradient(90deg, var(--accent), var(--accent-blue), var(--accent-purple));
+  box-shadow: 0 0 12px var(--accent-soft);
   pointer-events: none;
   transition: width 0.08s linear;
 }
@@ -1484,6 +1605,10 @@ p {
     width: auto;
     margin-top: 0.5rem;
     padding: 0.55rem 1.2rem;
+  }
+
+  .theme-btn {
+    margin-top: 0.55rem;
   }
 
   /* Keep GPU blur lighter on phones for smooth 60 FPS scrolling */
