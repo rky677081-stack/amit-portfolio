@@ -1,5 +1,6 @@
 (() => {
   const header = document.getElementById('site-header');
+  const scrollProgress = document.getElementById('scroll-progress');
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
   const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
@@ -8,9 +9,14 @@
   const copyEmailBtn = document.getElementById('copy-email-btn');
   const toast = document.getElementById('toast');
 
-  // Sticky header border on scroll
+  // Sticky header border + smooth scroll progress bar
   const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 20);
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 20);
+    if (scrollProgress) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgress.style.width = `${Math.min(100, (y / maxScroll) * 100)}%`;
+    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -74,8 +80,32 @@
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  // Scroll reveal animations
+  // Scroll slide animations (directional left/right/up with smooth stagger)
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  revealEls.forEach((el) => {
+    if (el.classList.contains('section-heading') || el.classList.contains('hero-content')) {
+      el.classList.add('slide-left');
+    } else if (
+      el.classList.contains('hero-card-column') ||
+      el.classList.contains('about-focus') ||
+      el.classList.contains('achievements-card')
+    ) {
+      el.classList.add('slide-right');
+    } else if (
+      el.classList.contains('about-copy') ||
+      el.classList.contains('timeline')
+    ) {
+      el.classList.add('slide-left');
+    }
+  });
+
+  // Add subtle alternating left/right slide on project & skill cards
+  document.querySelectorAll('.projects-grid .reveal, .skills-grid .reveal').forEach((card, i) => {
+    card.classList.add(i % 2 === 0 ? 'slide-left' : 'slide-right');
+    card.classList.remove('reveal-delay-1', 'reveal-delay-2');
+    card.style.transitionDelay = `${(i % 3) * 0.09}s`;
+  });
+
   if ('IntersectionObserver' in window && revealEls.length) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -85,7 +115,7 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
