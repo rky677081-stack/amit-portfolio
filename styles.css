@@ -2426,26 +2426,48 @@ p {
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
-    gap: 3px;
-    padding: 0.38rem 0.44rem;
-    border-radius: 18px;
-    width: max-content;
-    max-width: calc(100vw - 16px);
-    overflow: hidden;
+    width: calc(100vw - 20px);
+    max-width: 440px;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 0.42rem 0.46rem;
+    border-radius: 20px;
+    background: rgba(8, 12, 26, 0.9);
+    border: 1px solid var(--border-hover);
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.72),
+      0 0 22px var(--accent-soft);
+    overflow: visible;
   }
 
   .dock-item {
-    width: 35px;
-    height: 36px;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: 44px;
     padding: 0;
-    border-radius: 10px;
-    opacity: 1;
-    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #dbe6f7;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
   }
 
   .dock-item svg {
-    width: 17px;
-    height: 17px;
+    width: 19px;
+    height: 19px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .dock-item.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--border-hover);
   }
 
   .dock-item::before {
@@ -2453,31 +2475,32 @@ p {
   }
 
   .dock-divider {
-    height: 20px;
-    margin-inline: 1px;
+    height: 22px;
+    margin-inline: 2px;
+    flex-shrink: 0;
   }
 
   .ai-widget {
-    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     right: 12px;
   }
 }
 
 @media (max-width: 380px) {
   .floating-dock {
-    gap: 2px;
-    padding: 0.32rem 0.36rem;
+    width: calc(100vw - 14px);
+    padding: 0.36rem 0.36rem;
+    border-radius: 18px;
   }
 
   .dock-item {
-    width: 31px;
-    height: 34px;
-    border-radius: 9px;
+    height: 40px;
+    border-radius: 10px;
   }
 
   .dock-item svg {
-    width: 15px;
-    height: 15px;
+    width: 17px;
+    height: 17px;
   }
 }
 
