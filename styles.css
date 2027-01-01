@@ -2566,12 +2566,11 @@ p {
 }
 
 @media (max-width: 760px) {
-  .reveal.slide-left {
-    transform: translate3d(-26px, 14px, 0);
-  }
-
+  /* Keep every page perfectly centered on phones — pure vertical slide-up, no left/right shift */
+  .reveal,
+  .reveal.slide-left,
   .reveal.slide-right {
-    transform: translate3d(26px, 14px, 0);
+    transform: translate3d(0, 26px, 0);
   }
 }
 
@@ -2612,6 +2611,73 @@ p {
     width: 100%;
     max-width: 100%;
     padding-inline: 1rem;
+    margin-inline: auto;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .certs-layout,
+  .projects-grid,
+  .skills-grid {
+    justify-items: center;
+  }
+
+  .hero-content,
+  .hero-card-column,
+  .about-copy,
+  .about-focus,
+  .timeline,
+  .timeline-item,
+  .project-card,
+  .skill-card,
+  .cert-card,
+  .achievements-card,
+  .contact-card,
+  .message-card {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .hero-card-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flip-card {
+    margin-inline: auto;
+  }
+
+  .section-heading {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .heading-line {
+    display: none;
+  }
+
+  .about-copy > p,
+  .about-highlights,
+  .highlight-item,
+  .contact-card,
+  .message-card {
+    text-align: center;
+  }
+
+  .about-highlights {
+    justify-items: center;
+  }
+
+  .timeline {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .timeline-dot {
+    display: none;
   }
 
   .nav-wrap {
@@ -2696,12 +2762,12 @@ p {
   }
 
   .timeline {
-    padding-left: 1.25rem;
+    padding-left: 0;
+    border-left: none;
   }
 
   .timeline-dot {
-    left: -1.69rem;
-    top: 1.6rem;
+    display: none;
   }
 
   .section {
