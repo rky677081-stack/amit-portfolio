@@ -117,26 +117,73 @@ p {
   --border-hover: rgba(110, 231, 183, 0.62);
 }
 
-/* Color Theme Switcher Button */
+/* Color Theme Switcher Button with Liquid Wave Fill Effect */
 .theme-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.42rem 0.9rem;
+  gap: 0.48rem;
+  padding: 0.46rem 1rem;
   border-radius: 999px;
-  background: var(--accent-soft);
+  background: rgba(5, 5, 16, 0.55);
   border: 1px solid var(--border-hover);
   color: var(--accent);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, color 0.22s ease;
+  isolation: isolate;
+  transition: border-color 0.25s ease, transform 0.22s ease, color 0.35s ease, box-shadow 0.25s ease;
 }
 
-.theme-btn:hover {
+.theme-btn::before,
+.theme-btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 112%;
+  width: 210%;
+  aspect-ratio: 1 / 1;
+  border-radius: 42%;
+  background: var(--accent);
+  transform: translate(-50%, 0) rotate(0deg);
+  transition: top 0.65s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.theme-btn::after {
+  border-radius: 38%;
+  opacity: 0.45;
+  animation: liquidSpin 4.6s linear infinite;
+}
+
+.theme-btn::before {
+  opacity: 0.92;
+  animation: liquidSpin 6.4s linear infinite reverse;
+}
+
+.theme-btn:hover,
+.theme-btn.is-filling {
+  color: #050510;
   transform: translateY(-1px);
-  box-shadow: 0 0 18px var(--accent-soft);
+  box-shadow: 0 0 22px var(--accent-soft);
+}
+
+.theme-btn:hover::before,
+.theme-btn.is-filling::before {
+  top: -120%;
+}
+
+.theme-btn:hover::after,
+.theme-btn.is-filling::after {
+  top: -132%;
+}
+
+.theme-btn > * {
+  position: relative;
+  z-index: 1;
 }
 
 .theme-dot {
@@ -146,6 +193,22 @@ p {
   background: var(--accent);
   box-shadow: 0 0 10px var(--accent);
   flex-shrink: 0;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-btn:hover .theme-dot,
+.theme-btn.is-filling .theme-dot {
+  background: #050510;
+  box-shadow: none;
+}
+
+@keyframes liquidSpin {
+  from {
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, 0) rotate(360deg);
+  }
 }
 
 /* Smoothly theme glowing backdrop, progress bar, avatar ring & DNA canvas */
@@ -2229,22 +2292,196 @@ p {
   background: rgba(0, 191, 255, 0.22);
 }
 
+/* Floating Bottom Dock Navigation */
+.floating-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 22px;
+  border: 1px solid var(--border-hover);
+  background: rgba(6, 9, 22, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.65),
+    0 0 28px var(--accent-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  max-width: calc(100vw - 20px);
+  overflow: visible;
+}
+
+.dock-item {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+  transform-origin: bottom center;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.dock-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dock-item--cta {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 26px;
+  background: var(--border);
+  margin-inline: 0.15rem;
+  flex-shrink: 0;
+}
+
+/* Active section indicator dot beneath icon */
+.dock-item::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.22s ease;
+}
+
+.dock-item.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--border-hover);
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+
+.dock-item.active::after {
+  transform: translateX(-50%) scale(1);
+}
+
+/* Floating tooltip label on desktop hover */
+.dock-item::before {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  padding: 0.26rem 0.62rem;
+  border-radius: 8px;
+  background: rgba(6, 9, 22, 0.94);
+  border: 1px solid var(--border-hover);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock-item:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--border-hover);
+    transform: translateY(-9px) scale(1.24);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 20px var(--accent-soft);
+    z-index: 2;
+  }
+
+  .dock-item:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.site-footer {
+  padding-bottom: calc(6.2rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 760px) {
+  .floating-dock {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: clamp(2px, 0.8vw, 6px);
+    padding: 0.36rem clamp(0.35rem, 1.5vw, 0.55rem);
+    border-radius: 18px;
+    width: max-content;
+    max-width: calc(100vw - 14px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .floating-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dock-item {
+    width: clamp(33px, 9.4vw, 40px);
+    height: clamp(35px, 9.6vw, 40px);
+    border-radius: 11px;
+  }
+
+  .dock-item svg {
+    width: clamp(16px, 4.4vw, 19px);
+    height: clamp(16px, 4.4vw, 19px);
+  }
+
+  .dock-item::before {
+    display: none;
+  }
+
+  .dock-divider {
+    height: 20px;
+    margin-inline: 1px;
+  }
+
+  .ai-widget {
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+  }
+}
+
 @media (max-width: 520px) {
   .ai-widget {
-    right: 14px;
-    bottom: 14px;
+    right: 12px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
   }
 
   .ai-chat-fab {
-    padding: 0.65rem 1rem;
-    font-size: 0.8rem;
+    padding: 0.56rem 0.9rem;
+    font-size: 0.76rem;
   }
 }
 
 /* Toast */
 .toast {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(18px);
   background: #0f1f2c;
@@ -2462,21 +2699,10 @@ p {
   }
 
   .theme-btn {
-    align-self: flex-start;
-    margin-top: 0.55rem;
-    transform: translateX(18px);
-    opacity: 0;
-    transition:
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
-      opacity 0.28s ease 0.28s,
-      background-color 0.22s ease,
-      border-color 0.22s ease,
-      color 0.22s ease;
-  }
-
-  .primary-nav.open .theme-btn {
-    transform: translateX(0);
+    padding: 0.36rem 0.78rem;
+    font-size: 0.72rem;
     opacity: 1;
+    transform: none;
   }
 
   /* Keep GPU blur lighter on phones for smooth 60 FPS scrolling */

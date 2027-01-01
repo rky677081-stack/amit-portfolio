@@ -147,6 +147,31 @@
     }
   }
 
+  // Floating Dock smooth magnification cursor wave (desktop only)
+  const dock = document.getElementById('primary-nav');
+  const dockItems = Array.from(document.querySelectorAll('.floating-dock .dock-item'));
+  const isPointerFine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (dock && dockItems.length && isPointerFine) {
+    dock.addEventListener('pointermove', (e) => {
+      dockItems.forEach((item) => {
+        const rect = item.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const dist = Math.abs(e.clientX - centerX);
+        const factor = Math.max(0, 1 - dist / 110);
+        const scale = 1 + factor * 0.28;
+        const lift = factor * -9;
+        item.style.transform = `translateY(${lift}px) scale(${scale})`;
+      });
+    }, { passive: true });
+
+    dock.addEventListener('pointerleave', () => {
+      dockItems.forEach((item) => {
+        item.style.transform = '';
+      });
+    });
+  }
+
   // Active nav highlight based on section visibility
   const sections = Array.from(document.querySelectorAll('main section[id]'));
   if ('IntersectionObserver' in window && sections.length) {
@@ -282,11 +307,19 @@
   applyTheme(savedTheme, false);
 
   if (themeBtn) {
+    let fillTimer;
     themeBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') || 'cyan';
       const idx = themes.findIndex((t) => t.id === current);
       const next = themes[(idx + 1) % themes.length];
       applyTheme(next.id, true);
+
+      // Juicy liquid surge pulse on tap/click (great on mobile too)
+      themeBtn.classList.remove('is-filling');
+      void themeBtn.offsetWidth;
+      themeBtn.classList.add('is-filling');
+      clearTimeout(fillTimer);
+      fillTimer = setTimeout(() => themeBtn.classList.remove('is-filling'), 620);
     });
   }
 

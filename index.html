@@ -93,7 +93,7 @@
   <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
   <div class="dna-readability-overlay" aria-hidden="true"></div>
 
-  <!-- Header & Navigation -->
+  <!-- Minimal Header -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="site-header" id="site-header">
     <div class="container nav-wrap">
@@ -102,40 +102,67 @@
       </a>
 
       <button
-        class="nav-toggle"
-        id="nav-toggle"
         type="button"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="primary-nav"
+        class="theme-btn mono"
+        id="theme-cycle-btn"
+        aria-label="Switch color theme"
+        title="Switch color theme"
       >
-        <span></span>
-        <span></span>
-        <span></span>
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span class="theme-label" id="theme-label">Cyan theme</span>
       </button>
-
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <span class="nav-slide-pill" id="nav-slide-pill" aria-hidden="true"></span>
-        <a href="#about" class="nav-link"><span class="nav-index">01.</span>About</a>
-        <a href="#experience" class="nav-link"><span class="nav-index">02.</span>Experience</a>
-        <a href="#projects" class="nav-link"><span class="nav-index">03.</span>Projects</a>
-        <a href="#skills" class="nav-link"><span class="nav-index">04.</span>Skills</a>
-        <a href="#certifications" class="nav-link"><span class="nav-index">05.</span>Certifications</a>
-        <a href="#contact" class="nav-link"><span class="nav-index">06.</span>Contact</a>
-        <a href="#message" class="nav-link nav-cta">Send message</a>
-        <button
-          type="button"
-          class="theme-btn mono"
-          id="theme-cycle-btn"
-          aria-label="Switch color theme"
-          title="Switch color theme"
-        >
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span class="theme-label" id="theme-label">Cyan theme</span>
-        </button>
-      </nav>
     </div>
   </header>
+
+  <!-- Floating Bottom Dock Navigation -->
+  <nav class="floating-dock" id="primary-nav" aria-label="Floating dock navigation">
+    <a href="#home" class="dock-item nav-link active" data-label="Home" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <a href="#about" class="dock-item nav-link" data-label="About" aria-label="About">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" />
+        <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </a>
+    <a href="#experience" class="dock-item nav-link" data-label="Experience" aria-label="Experience">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+        <path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 12.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </a>
+    <a href="#projects" class="dock-item nav-link" data-label="Projects" aria-label="Projects">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <a href="#skills" class="dock-item nav-link" data-label="Skills" aria-label="Skills">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2.5-9-3 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <a href="#certifications" class="dock-item nav-link" data-label="Awards" aria-label="Certifications and Awards">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8" />
+        <path d="m8.8 13.7-1.3 7.3 4.5-2.6 4.5 2.6-1.3-7.3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <a href="#contact" class="dock-item nav-link" data-label="Contact" aria-label="Contact">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+        <path d="m3.5 6.5 8.5 6.5 8.5-6.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <a href="#message" class="dock-item nav-link dock-item--cta" data-label="Message" aria-label="Send a message">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </nav>
 
   <main>
     <!-- Hero Section -->
